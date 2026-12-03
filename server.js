@@ -8,8 +8,16 @@ import mongoose from 'mongoose';
 
 dotenv.config();
 
+
 const app = express();
-app.use(cors({ origin: 'http://localhost:4200' }));
+
+app.use(cors({
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+}));
+
+app.use(express.json({ limit: '10mb' }));
 app.use(express.json({ limit: '10mb' }));
 
 // Cliente principal de Supabase para leer y escribir en las tablas SQL
